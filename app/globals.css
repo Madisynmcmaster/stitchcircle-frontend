@@ -18,6 +18,8 @@ body {
 }
 
 .landing {
+  position: relative;
+  overflow: hidden;
   width: 100vw;
   height: 100vh;
   height: 100svh;
@@ -26,9 +28,57 @@ body {
 }
 
 .landing__image {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
+}
+
+.landing__image--base {
+  z-index: 0;
+}
+
+.landing__image--hover {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+
+.landing__enter {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  width: max(32.5vw, 57.5vh);
+  height: max(32.5vw, 57.5vh);
+  border-radius: 50%;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+
+.landing__enter:hover + .landing__image--hover,
+.landing__enter:focus-visible + .landing__image--hover {
+  opacity: 1;
+}
+
+.landing__enter:focus-visible {
+  outline: 2px dotted rgba(247, 242, 226, 0.85);
+  outline-offset: -8px;
+}
+
+.studio-placeholder {
+  width: 100vw;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing__image--hover {
+    transition: none;
+  }
 }
