@@ -182,6 +182,86 @@ body {
   z-index: 0;
 }
 
+.username-page__image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.sign-in__image--base {
+  z-index: 0;
+}
+
+.username-page__image {
+  z-index: 0;
+}
+
+.stitch-username-field {
+  position: absolute;
+  z-index: 1;
+  top: 50.7%;
+  left: 24.45%;
+  width: 54.1%;
+  height: 14.8%;
+  overflow: hidden;
+}
+
+.stitch-username-render {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0 3.5%;
+  pointer-events: none;
+}
+
+.stitch-glyph-sprite {
+  display: block;
+  flex: 0 0 auto;
+  background-repeat: no-repeat;
+  background-size: 1600% 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.stitch-username-input {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0 3.5%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: transparent;
+  caret-color: #102f67;
+  font-family: monospace;
+  font-size: clamp(18px, 3.45vw, 58px);
+  font-style: normal;
+  font-synthesis: none;
+  font-weight: 400;
+  letter-spacing: 0.035em;
+  line-height: 1;
+  text-align: center;
+  text-shadow: none;
+  -webkit-text-fill-color: transparent;
+}
+
+.stitch-username-input::selection {
+  background: rgba(16, 47, 103, 0.2);
+}
+
+.stitch-username-input:focus-visible {
+  caret-color: #1a498f;
+}
+
 .sign-in__image--google-hover {
   z-index: 1;
   opacity: 0;
