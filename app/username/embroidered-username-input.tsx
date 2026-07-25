@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { saveUsername } from "./actions";
 
 const FIRST_PRINTABLE_ASCII = 32;
 const LAST_PRINTABLE_ASCII = 126;
@@ -43,9 +44,10 @@ function getAtlasPosition(character: string) {
 }
 
 export default function EmbroideredUsernameInput() {
-  const fieldRef = useRef<HTMLDivElement>(null);
+  const fieldRef = useRef<HTMLFormElement>(null);
   const [value, setValue] = useState("");
   const [glyphHeight, setGlyphHeight] = useState(58);
+  const canContinue = value.trim().length > 0;
 
   const fitGlyphs = useCallback(() => {
     const field = fieldRef.current;
@@ -78,48 +80,59 @@ export default function EmbroideredUsernameInput() {
   }, [fitGlyphs]);
 
   return (
-    <div className="stitch-username-field" ref={fieldRef}>
-      <span className="stitch-username-render" aria-hidden="true">
-        {Array.from(value).map((character, index) => {
-          const position = getAtlasPosition(character);
-
-          if (!position) {
-            return null;
-          }
-
-          return (
-            <span
-              className="stitch-glyph-sprite"
-              key={`${character}-${index}`}
-              style={{
-                width: `${glyphHeight * 0.8}px`,
-                height: `${glyphHeight}px`,
-                backgroundImage: `url("/embroidered-glyph-row-${position.row}.svg")`,
-                backgroundPosition: `${position.x}% 0`,
-              }}
-            />
-          );
-        })}
-      </span>
-
-      <label className="sr-only" htmlFor="username">
-        Create your username
-      </label>
-      <input
-        className="stitch-username-input"
-        id="username"
-        name="username"
-        type="text"
-        value={value}
-        maxLength={MAX_USERNAME_LENGTH}
-        autoComplete="username"
-        autoCapitalize="none"
-        spellCheck={false}
-        autoFocus
-        onChange={(event) =>
-          setValue(keepSupportedCharacters(event.currentTarget.value))
-        }
+    <>
+      <img
+        className={`username-continue-prompt${canContinue ? " is-visible" : ""}`}
+        src="/username-continue-prompt.svg"
+        alt=""
+        aria-hidden="true"
+        draggable={false}
       />
-    </div>
+
+      <form className="stitch-username-field" ref={fieldRef} action={saveUsername}>
+        <span className="stitch-username-render" aria-hidden="true">
+          {Array.from(value).map((character, index) => {
+            const position = getAtlasPosition(character);
+
+            if (!position) {
+              return null;
+            }
+
+            return (
+              <span
+                className="stitch-glyph-sprite"
+                key={`${character}-${index}`}
+                style={{
+                  width: `${glyphHeight * 0.8}px`,
+                  height: `${glyphHeight}px`,
+                  backgroundImage: `url("/embroidered-glyph-row-${position.row}.svg")`,
+                  backgroundPosition: `${position.x}% 0`,
+                }}
+              />
+            );
+          })}
+        </span>
+
+        <label className="sr-only" htmlFor="username">
+          Create your username
+        </label>
+        <input
+          className="stitch-username-input"
+          id="username"
+          name="username"
+          type="text"
+          value={value}
+          maxLength={MAX_USERNAME_LENGTH}
+          autoComplete="username"
+          autoCapitalize="none"
+          spellCheck={false}
+          autoFocus
+          required
+          onChange={(event) =>
+            setValue(keepSupportedCharacters(event.currentTarget.value))
+          }
+        />
+      </form>
+    </>
   );
 }
