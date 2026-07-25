@@ -132,6 +132,8 @@ body {
 }
 
 .destination-page {
+  display: grid;
+  place-items: center;
   width: 100vw;
   min-height: 100vh;
   min-height: 100svh;
@@ -143,6 +145,18 @@ body {
 
 .destination-page--closet {
   background: #fff;
+}
+
+.destination-page__greeting {
+  margin: 0;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(24px, 3vw, 54px);
+  font-weight: 400;
+}
+
+.destination-page--closet .destination-page__greeting {
+  color: #061a3a;
 }
 
 .sign-in,
@@ -200,9 +214,27 @@ body {
   z-index: 0;
 }
 
-.stitch-username-field {
+.username-continue-prompt {
   position: absolute;
   z-index: 1;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.username-continue-prompt.is-visible {
+  opacity: 1;
+}
+
+.stitch-username-field {
+  position: absolute;
+  z-index: 2;
   top: 50.7%;
   left: 24.45%;
   width: 54.1%;
@@ -326,7 +358,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .landing__image--hover,
   .room__image--hover,
-  .sign-in__image--google-hover {
+  .sign-in__image--google-hover,
+  .username-continue-prompt {
     transition: none;
   }
 }
