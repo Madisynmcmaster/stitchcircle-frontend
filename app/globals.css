@@ -319,11 +319,16 @@ body {
   caret-color: transparent;
 }
 
-.sign-in__image--google-hover {
+.sign-in__image--google-hover,
+.sign-in__image--apple-hover {
   z-index: 1;
   opacity: 0;
   pointer-events: none;
   transition: opacity 160ms ease;
+}
+
+.sign-in__image--apple-hover {
+  clip-path: inset(39.5% 25.5% 50% 25.5%);
 }
 
 .sign-in__google {
@@ -342,12 +347,34 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
+.sign-in__apple {
+  position: absolute;
+  z-index: 2;
+  top: 44.8%;
+  left: 50%;
+  width: 44.5%;
+  height: 9.25%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  -webkit-tap-highlight-color: transparent;
+}
+
 .sign-in__google:hover ~ .sign-in__image--google-hover,
 .sign-in__google:focus-visible ~ .sign-in__image--google-hover {
   opacity: 1;
 }
 
-.sign-in__google:focus-visible {
+.sign-in__apple:hover ~ .sign-in__image--apple-hover,
+.sign-in__apple:focus-visible ~ .sign-in__image--apple-hover {
+  opacity: 1;
+}
+
+.sign-in__google:focus-visible,
+.sign-in__apple:focus-visible {
   outline: 2px dotted rgba(6, 26, 58, 0.75);
   outline-offset: -7px;
 }
