@@ -47,6 +47,7 @@ export default function EmbroideredUsernameInput() {
   const fieldRef = useRef<HTMLFormElement>(null);
   const [value, setValue] = useState("");
   const [glyphHeight, setGlyphHeight] = useState(58);
+  const [isFocused, setIsFocused] = useState(false);
   const canContinue = value.trim().length > 0;
 
   const fitGlyphs = useCallback(() => {
@@ -111,6 +112,12 @@ export default function EmbroideredUsernameInput() {
               />
             );
           })}
+          {isFocused ? (
+            <span
+              className="stitch-username-caret"
+              style={{ height: `${glyphHeight * 0.82}px` }}
+            />
+          ) : null}
         </span>
 
         <label className="sr-only" htmlFor="username">
@@ -123,11 +130,13 @@ export default function EmbroideredUsernameInput() {
           type="text"
           value={value}
           maxLength={MAX_USERNAME_LENGTH}
-          autoComplete="username"
+          autoComplete="off"
           autoCapitalize="none"
           spellCheck={false}
           autoFocus
           required
+          onFocus={() => setIsFocused(true)}
+          onBlur={() => setIsFocused(false)}
           onChange={(event) =>
             setValue(keepSupportedCharacters(event.currentTarget.value))
           }
