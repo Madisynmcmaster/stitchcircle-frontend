@@ -1,6 +1,15 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { createClient } from "../../lib/supabase/server";
 
-export default function StudioPage() {
+export default async function StudioPage() {
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getClaims();
+
+  if (!data?.claims?.sub) {
+    redirect("/sign-in");
+  }
+
   return (
     <main className="room">
       <img
