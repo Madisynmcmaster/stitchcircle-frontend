@@ -47,7 +47,7 @@ export default function EmbroideredUsernameInput() {
   const fieldRef = useRef<HTMLFormElement>(null);
   const [value, setValue] = useState("");
   const [glyphHeight, setGlyphHeight] = useState(58);
-  const [isFocused, setIsFocused] = useState(false);
+  const [isFocused, setIsFocused] = useState(true);
   const canContinue = value.trim().length > 0;
 
   const fitGlyphs = useCallback(() => {
