@@ -1,4 +1,25 @@
+"use client";
+
+import { MouseEvent, useState } from "react";
+
 export default function SignInPage() {
+  const [isGoogleLoading, setIsGoogleLoading] = useState(false);
+
+  function handleGoogleClick(event: MouseEvent<HTMLAnchorElement>) {
+    event.preventDefault();
+
+    if (isGoogleLoading) {
+      return;
+    }
+
+    const destination = event.currentTarget.href;
+    setIsGoogleLoading(true);
+
+    window.setTimeout(() => {
+      window.location.assign(destination);
+    }, 60);
+  }
+
   return (
     <main className="sign-in">
       <div className="sign-in__artboard">
@@ -13,8 +34,13 @@ export default function SignInPage() {
           className="sign-in__google"
           href="/auth/google"
           aria-label="Continue with Google"
+          aria-busy={isGoogleLoading}
+          aria-disabled={isGoogleLoading}
+          onClick={handleGoogleClick}
         >
-          <span className="sr-only">Continue with Google</span>
+          <span className="sr-only">
+            {isGoogleLoading ? "Connecting to Google" : "Continue with Google"}
+          </span>
         </a>
 
         <a
@@ -26,7 +52,7 @@ export default function SignInPage() {
         </a>
 
         <img
-          className="sign-in__image sign-in__image--google-hover"
+          className={`sign-in__image sign-in__image--google-hover${isGoogleLoading ? " is-loading" : ""}`}
           src="/google-signin-flowers.svg"
           alt=""
           aria-hidden="true"
