@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { createClient } from "../../lib/supabase/server";
+import EmbroideredUsernameInput from "./embroidered-username-input";
 
 export default async function UsernamePage() {
   const supabase = await createClient();
@@ -18,6 +19,7 @@ export default async function UsernamePage() {
           alt="Please create your username, embroidered in navy thread on white cloth"
           draggable={false}
         />
+        <EmbroideredUsernameInput />
       </div>
     </main>
   );
