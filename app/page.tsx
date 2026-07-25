@@ -10,7 +10,7 @@ export default function Home() {
       />
       <Link
         className="landing__enter"
-        href="/studio"
+        href="/sign-in"
         aria-label="Enter Stitch Circle"
       />
       <img
