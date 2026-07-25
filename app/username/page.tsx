@@ -1,4 +1,14 @@
-export default function UsernamePage() {
+import { redirect } from "next/navigation";
+import { createClient } from "../../lib/supabase/server";
+
+export default async function UsernamePage() {
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getClaims();
+
+  if (!data?.claims?.sub) {
+    redirect("/sign-in");
+  }
+
   return (
     <main className="username-page">
       <div className="username-page__artboard">
