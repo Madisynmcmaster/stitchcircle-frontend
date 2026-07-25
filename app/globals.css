@@ -244,10 +244,11 @@ body {
 
 .stitch-username-render {
   position: absolute;
+  z-index: 2;
   inset: 0;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   overflow: hidden;
   padding: 0 3.5%;
   pointer-events: none;
@@ -263,11 +264,14 @@ body {
 }
 
 .stitch-username-caret {
+  position: relative;
+  z-index: 3;
   display: block;
-  flex: 0 0 1px;
-  width: 1px;
-  margin-left: 2px;
+  flex: 0 0 2px;
+  width: 2px;
+  margin-left: 1px;
   background: #1a498f;
+  box-shadow: 0 0 1px rgba(26, 73, 143, 0.75);
   animation: stitch-caret-blink 1s steps(1, end) infinite;
 }
 
