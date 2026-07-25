@@ -368,6 +368,30 @@ body {
   opacity: 1;
 }
 
+.sign-in__image--google-hover.is-loading {
+  opacity: 1;
+  animation: google-flower-pulse 820ms ease-in-out infinite;
+}
+
+.sign-in__google[aria-busy="true"] {
+  cursor: wait;
+  pointer-events: none;
+}
+
+@keyframes google-flower-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    filter: brightness(0.92) saturate(1);
+  }
+
+  50% {
+    opacity: 1;
+    filter: brightness(1.18) saturate(1.28)
+      drop-shadow(0 0 3px rgba(21, 58, 112, 0.28));
+  }
+}
+
 .sign-in__apple:hover ~ .sign-in__image--apple-hover,
 .sign-in__apple:focus-visible ~ .sign-in__image--apple-hover {
   opacity: 1;
@@ -411,8 +435,15 @@ body {
   .landing__image--hover,
   .room__image--hover,
   .sign-in__image--google-hover,
+  .sign-in__image--apple-hover,
   .username-continue-prompt {
     transition: none;
+  }
+
+  .sign-in__image--google-hover.is-loading {
+    opacity: 1;
+    animation: none;
+    filter: none;
   }
 
   .stitch-username-caret {
