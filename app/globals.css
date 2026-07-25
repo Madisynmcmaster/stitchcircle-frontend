@@ -381,8 +381,8 @@ body {
 @keyframes google-flower-pulse {
   0%,
   100% {
-    opacity: 0.45;
-    filter: brightness(0.92) saturate(1);
+    opacity: 0.2;
+    filter: brightness(0.9) saturate(1);
   }
 
   50% {
