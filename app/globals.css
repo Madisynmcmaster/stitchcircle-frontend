@@ -145,7 +145,8 @@ body {
   background: #fff;
 }
 
-.sign-in {
+.sign-in,
+.username-page {
   position: relative;
   overflow: hidden;
   width: 100vw;
@@ -155,27 +156,97 @@ body {
   background: #f2efe8;
 }
 
-.sign-in__image {
+.sign-in__artboard,
+.username-page__artboard {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: auto;
+  height: 100%;
+  aspect-ratio: 1672 / 941;
+  transform: translate(-50%, -50%);
+}
+
+.sign-in__image,
+.username-page__image {
   position: absolute;
   inset: 0;
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center;
   user-select: none;
   -webkit-user-drag: none;
 }
 
+.sign-in__image--base {
+  z-index: 0;
+}
+
+.sign-in__image--google-hover {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+
+.sign-in__google {
+  position: absolute;
+  z-index: 2;
+  top: 33.25%;
+  left: 50%;
+  width: 44.5%;
+  height: 9.25%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sign-in__google:hover ~ .sign-in__image--google-hover,
+.sign-in__google:focus-visible ~ .sign-in__image--google-hover {
+  opacity: 1;
+}
+
+.sign-in__google:focus-visible {
+  outline: 2px dotted rgba(6, 26, 58, 0.75);
+  outline-offset: -7px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (min-aspect-ratio: 1672 / 941) {
+  .sign-in__artboard,
+  .username-page__artboard {
+    width: 100%;
+    height: auto;
+  }
+}
+
 @media (max-aspect-ratio: 4 / 3) {
-  .sign-in__image {
-    object-fit: contain;
+  .sign-in__artboard,
+  .username-page__artboard {
+    width: 100%;
+    height: auto;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .landing__image--hover,
-  .room__image--hover {
+  .room__image--hover,
+  .sign-in__image--google-hover {
     transition: none;
   }
 }
