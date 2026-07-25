@@ -9,14 +9,13 @@ export default function SignInPage() {
           draggable={false}
         />
 
-        <button
+        <a
           className="sign-in__google"
-          type="button"
+          href="/auth/google"
           aria-label="Continue with Google"
-          aria-disabled="true"
         >
           <span className="sr-only">Continue with Google</span>
-        </button>
+        </a>
 
         <img
           className="sign-in__image sign-in__image--google-hover"
