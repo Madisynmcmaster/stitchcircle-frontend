@@ -262,6 +262,27 @@ body {
   user-select: none;
 }
 
+.stitch-username-caret {
+  display: block;
+  flex: 0 0 1px;
+  width: 1px;
+  margin-left: 2px;
+  background: #1a498f;
+  animation: stitch-caret-blink 1s steps(1, end) infinite;
+}
+
+@keyframes stitch-caret-blink {
+  0%,
+  48% {
+    opacity: 1;
+  }
+
+  49%,
+  100% {
+    opacity: 0;
+  }
+}
+
 .stitch-username-input {
   position: absolute;
   z-index: 1;
@@ -273,7 +294,7 @@ body {
   outline: 0;
   background: transparent;
   color: transparent;
-  caret-color: #102f67;
+  caret-color: transparent;
   font-family: monospace;
   font-size: clamp(18px, 3.45vw, 58px);
   font-style: normal;
@@ -291,7 +312,7 @@ body {
 }
 
 .stitch-username-input:focus-visible {
-  caret-color: #1a498f;
+  caret-color: transparent;
 }
 
 .sign-in__image--google-hover {
@@ -361,5 +382,9 @@ body {
   .sign-in__image--google-hover,
   .username-continue-prompt {
     transition: none;
+  }
+
+  .stitch-username-caret {
+    animation: none;
   }
 }
