@@ -13,10 +13,14 @@ export async function GET(request: Request) {
 
   if (code) {
     const supabase = await createClient();
-    const { error } = await supabase.auth.exchangeCodeForSession(code);
+    const { data, error } = await supabase.auth.exchangeCodeForSession(code);
 
     if (!error) {
-      return NextResponse.redirect(`${siteUrl}${next}`);
+      const username = data.user?.user_metadata?.username;
+      const destination =
+        typeof username === "string" && username.trim() ? "/studio" : next;
+
+      return NextResponse.redirect(`${siteUrl}${destination}`);
     }
   }
 
