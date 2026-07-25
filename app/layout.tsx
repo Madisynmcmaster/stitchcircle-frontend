@@ -1,13 +1,16 @@
-export const metadata = {
-  title: 'StitchCircle',
-  description: 'Welcome to StitchCircle',
+import type { Metadata } from "next";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "Stitch Circle",
+  description: "Stitch Circle",
 };
 
 export default function RootLayout({
   children,
-}: {
+}: Readonly<{
   children: React.ReactNode;
-}) {
+}>) {
   return (
     <html lang="en">
       <body>{children}</body>
