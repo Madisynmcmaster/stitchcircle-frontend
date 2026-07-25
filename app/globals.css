@@ -70,15 +70,84 @@ body {
   outline-offset: -8px;
 }
 
-.studio-placeholder {
+.room {
+  position: relative;
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+  height: 100svh;
+  margin: 0;
+  background: #fff;
+}
+
+.room__image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.room__image--base {
+  z-index: 0;
+}
+
+.room__image--hover {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+
+.room__choice {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  width: max(45vw, 79.7vh);
+  height: max(11vw, 19.2vh);
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+
+.room__choice--create {
+  top: calc(50% - max(10.5vw, 18.7vh));
+}
+
+.room__choice--closet {
+  top: calc(50% + max(9.1vw, 16.2vh));
+}
+
+.room__choice--create:hover ~ .room__image--create,
+.room__choice--create:focus-visible ~ .room__image--create,
+.room__choice--closet:hover ~ .room__image--closet,
+.room__choice--closet:focus-visible ~ .room__image--closet {
+  opacity: 1;
+}
+
+.room__choice:focus-visible {
+  outline: 2px dotted rgba(6, 26, 58, 0.7);
+  outline-offset: -8px;
+}
+
+.destination-page {
   width: 100vw;
   min-height: 100vh;
   min-height: 100svh;
-  background: #000;
+}
+
+.destination-page--create {
+  background: #061a3a;
+}
+
+.destination-page--closet {
+  background: #fff;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .landing__image--hover {
+  .landing__image--hover,
+  .room__image--hover {
     transition: none;
   }
 }
