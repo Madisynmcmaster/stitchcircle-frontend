@@ -93,7 +93,7 @@ function resizeImageFile(file: File): Promise<string> {
 }
 
 export default function BodyProfileStudio({
-  username,
+  username: _username,
 }: {
   username: string;
 }) {
@@ -294,9 +294,8 @@ export default function BodyProfileStudio({
     <main className="body-profile-page">
       <header className="body-profile-header">
         <div>
-          <p className="body-profile-header__howdy" aria-label={`Howdy, ${username}`}>
+          <p className="body-profile-header__howdy" aria-label="Howdy">
             <span className="body-profile-header__howdy-art" aria-hidden="true" />
-            <span className="body-profile-header__username">{username}</span>
           </p>
           <h1 aria-label="Make your paper doll">
             <span className="body-profile-header__title-art" aria-hidden="true" />
