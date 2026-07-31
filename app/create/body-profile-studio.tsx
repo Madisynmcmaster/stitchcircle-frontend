@@ -94,10 +94,8 @@ function resizeImageFile(file: File): Promise<string> {
 
 export default function BodyProfileStudio({
   username,
-  ringSrc,
 }: {
   username: string;
-  ringSrc: string;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -435,12 +433,11 @@ export default function BodyProfileStudio({
             <span>03</span>
             <div>
               <h2 id="doll-heading">Your paper doll</h2>
-              <p>A realistic 2D version of you, ready for the clothes you create.</p>
+              <p>A lightly illustrated 2D version of you, ready for the clothes you create.</p>
             </div>
           </div>
 
           <div className={`doll-stage${isGenerating ? " is-generating" : ""}`}>
-            <img className="doll-stage__ring" src={ringSrc} alt="" aria-hidden="true" />
             {doll ? (
               <img className="doll-stage__result" src={doll} alt="Your generated Stitch Circle paper doll" />
             ) : (
