@@ -101,7 +101,9 @@ export default function BodyProfileStudio({
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
+  const countdownTimerRef = useRef<number | null>(null);
   const [cameraOpen, setCameraOpen] = useState(false);
+  const [countdown, setCountdown] = useState<number | null>(null);
   const [cameraError, setCameraError] = useState("");
   const [photo, setPhoto] = useState("");
   const [measurements, setMeasurements] =
@@ -112,7 +114,16 @@ export default function BodyProfileStudio({
   const [doll, setDoll] = useState("");
   const [generationError, setGenerationError] = useState("");
 
+  function clearCountdown() {
+    if (countdownTimerRef.current !== null) {
+      window.clearInterval(countdownTimerRef.current);
+      countdownTimerRef.current = null;
+    }
+    setCountdown(null);
+  }
+
   function stopCamera() {
+    clearCountdown();
     streamRef.current?.getTracks().forEach((track) => track.stop());
     streamRef.current = null;
     if (videoRef.current) {
@@ -123,6 +134,9 @@ export default function BodyProfileStudio({
 
   useEffect(() => {
     return () => {
+      if (countdownTimerRef.current !== null) {
+        window.clearInterval(countdownTimerRef.current);
+      }
       streamRef.current?.getTracks().forEach((track) => track.stop());
     };
   }, []);
@@ -189,6 +203,31 @@ export default function BodyProfileStudio({
     setDoll("");
     setGenerationError("");
     stopCamera();
+  }
+
+  function startPictureCountdown() {
+    const video = videoRef.current;
+    if (!video?.videoWidth || !video.videoHeight) {
+      setCameraError("The camera is still waking up. Try again in a second.");
+      return;
+    }
+
+    clearCountdown();
+    setCameraError("");
+    let nextNumber = 5;
+    setCountdown(nextNumber);
+
+    countdownTimerRef.current = window.setInterval(() => {
+      nextNumber -= 1;
+
+      if (nextNumber === 0) {
+        clearCountdown();
+        capturePhoto();
+        return;
+      }
+
+      setCountdown(nextNumber);
+    }, 1000);
   }
 
   async function uploadPhoto(event: ChangeEvent<HTMLInputElement>) {
@@ -290,6 +329,18 @@ export default function BodyProfileStudio({
             {!photo && !cameraOpen && (
               <p className="body-capture__empty">Stand straight, face forward, and let your arms rest naturally.</p>
             )}
+            {countdown !== null && (
+              <div
+                key={countdown}
+                className="body-capture__countdown"
+                role="status"
+                aria-live="assertive"
+                aria-label={`Picture in ${countdown}`}
+              >
+                <strong>{countdown}</strong>
+                <span>{countdown === 1 ? "Hold still" : "Get into position"}</span>
+              </div>
+            )}
           </div>
 
           <div className="body-capture__actions">
@@ -300,11 +351,16 @@ export default function BodyProfileStudio({
             )}
             {!photo && cameraOpen && (
               <>
-                <button className="stitched-button" type="button" onClick={capturePhoto}>
-                  Take picture
+                <button
+                  className="stitched-button"
+                  type="button"
+                  disabled={countdown !== null}
+                  onClick={startPictureCountdown}
+                >
+                  {countdown !== null ? "Timer running…" : "Start 5-second timer"}
                 </button>
                 <button className="text-button" type="button" onClick={stopCamera}>
-                  Cancel
+                  {countdown !== null ? "Cancel timer" : "Cancel"}
                 </button>
               </>
             )}
