@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { createClient } from "../../lib/supabase/server";
+import BodyProfileStudio from "./body-profile-studio";
 import { blueRingDataUrl } from "./blue-ring";
 
 export default async function CreatePage() {
@@ -18,20 +19,5 @@ export default async function CreatePage() {
       ? savedUsername
       : "friend";
 
-  return (
-    <main
-      className="destination-page destination-page--create"
-      aria-label="Create"
-    >
-      <div className="create-ring">
-        <img
-          className="create-ring__image"
-          src={blueRingDataUrl}
-          alt=""
-          aria-hidden="true"
-        />
-        <p className="destination-page__greeting">Howdy, {username}</p>
-      </div>
-    </main>
-  );
+  return <BodyProfileStudio username={username} ringSrc={blueRingDataUrl} />;
 }
