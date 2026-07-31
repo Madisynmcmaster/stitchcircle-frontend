@@ -842,21 +842,7 @@ body {
   aspect-ratio: 3 / 4.1;
   overflow: hidden;
   margin: 0 auto 22px;
-  border-radius: 49% 46% 47% 45% / 6% 5% 5% 6%;
-  background: rgba(255, 255, 255, 0.5);
-}
-
-.doll-stage__ring {
-  position: absolute;
-  z-index: 0;
-  top: 50%;
-  left: 50%;
-  width: 112%;
-  height: auto;
-  opacity: 0.84;
-  transform: translate(-50%, -50%);
-  user-select: none;
-  pointer-events: none;
+  background: #fff;
 }
 
 .doll-stage__result {
@@ -866,9 +852,8 @@ body {
   display: block;
   width: 84%;
   height: 90%;
-  border-radius: 45% 43% 44% 46% / 3% 3% 3% 3%;
   object-fit: contain;
-  mix-blend-mode: multiply;
+  mix-blend-mode: normal;
 }
 
 .doll-stage__placeholder {
@@ -901,10 +886,6 @@ body {
     linear-gradient(-88deg, transparent 0 36%, var(--stitch-blue) 37% 49%, transparent 50%) 100% 208px / 50% 52px no-repeat,
     linear-gradient(var(--stitch-blue), var(--stitch-blue)) 50% 52px / 53px 160px no-repeat;
   filter: blur(0.1px);
-}
-
-.doll-stage.is-generating .doll-stage__ring {
-  animation: ring-breathe 1.8s ease-in-out infinite;
 }
 
 .doll-loader {
