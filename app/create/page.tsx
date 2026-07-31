@@ -1,7 +1,6 @@
 import { redirect } from "next/navigation";
 import { createClient } from "../../lib/supabase/server";
 import BodyProfileStudio from "./body-profile-studio";
-import { blueRingDataUrl } from "./blue-ring";
 
 export default async function CreatePage() {
   const supabase = await createClient();
@@ -19,5 +18,5 @@ export default async function CreatePage() {
       ? savedUsername
       : "friend";
 
-  return <BodyProfileStudio username={username} ringSrc={blueRingDataUrl} />;
+  return <BodyProfileStudio username={username} />;
 }
