@@ -28,6 +28,39 @@ const emptyMeasurements: Measurements = {
   shoulderWidth: "",
 };
 
+const usernameSymbols = "!?.,:;@#$%&*-_+=/\\()[]{}";
+
+function EmbroideredUsername({ username }: { username: string }) {
+  return (
+    <span className="body-profile-header__username" aria-label={username}>
+      {Array.from(username.toLowerCase()).map((character, characterIndex) => {
+        if (character === " ") {
+          return <span className="embroidered-glyph embroidered-glyph--space" key={characterIndex} />;
+        }
+
+        const letterIndex = character.charCodeAt(0) - 97;
+        const digitIndex = character >= "0" && character <= "9" ? Number(character) : -1;
+        const symbolIndex = usernameSymbols.indexOf(character);
+        const atlas = letterIndex >= 0 && letterIndex < 26 ? "lower" : digitIndex >= 0 ? "digits" : symbolIndex >= 0 ? "symbols" : "";
+        const glyphIndex = atlas === "lower" ? letterIndex : atlas === "digits" ? digitIndex : symbolIndex;
+        const columns = atlas === "lower" ? 7 : atlas === "digits" ? 5 : 6;
+
+        if (!atlas) return null;
+
+        return (
+          <span
+            className={`embroidered-glyph embroidered-glyph--${atlas}`}
+            key={`${character}-${characterIndex}`}
+            style={{
+              backgroundPosition: `${(glyphIndex % columns) * -43}px ${Math.floor(glyphIndex / columns) * -53}px`,
+            }}
+          />
+        );
+      })}
+    </span>
+  );
+}
+
 function FullBodyGuide() {
   return (
     <svg
@@ -93,7 +126,7 @@ function resizeImageFile(file: File): Promise<string> {
 }
 
 export default function BodyProfileStudio({
-  username: _username,
+  username,
 }: {
   username: string;
 }) {
@@ -294,8 +327,9 @@ export default function BodyProfileStudio({
     <main className="body-profile-page">
       <header className="body-profile-header">
         <div>
-          <p className="body-profile-header__howdy" aria-label="Howdy">
+          <p className="body-profile-header__howdy">
             <span className="body-profile-header__howdy-art" aria-hidden="true" />
+            <EmbroideredUsername username={username} />
           </p>
           <h1 aria-label="Make your paper doll">
             <span className="body-profile-header__title-art" aria-hidden="true" />
