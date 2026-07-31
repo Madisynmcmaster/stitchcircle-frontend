@@ -294,8 +294,13 @@ export default function BodyProfileStudio({
     <main className="body-profile-page">
       <header className="body-profile-header">
         <div>
-          <p>Howdy, {username}</p>
-          <h1>Make your paper doll</h1>
+          <p className="body-profile-header__howdy" aria-label={`Howdy, ${username}`}>
+            <span className="body-profile-header__howdy-art" aria-hidden="true" />
+            <span className="body-profile-header__username">{username}</span>
+          </p>
+          <h1 aria-label="Make your paper doll">
+            <span className="body-profile-header__title-art" aria-hidden="true" />
+          </h1>
         </div>
         <p className="body-profile-header__note">Picture on the left, measurements on the right—then watch your doll take your place.</p>
       </header>
