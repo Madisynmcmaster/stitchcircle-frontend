@@ -31,7 +31,7 @@ export async function POST(request: Request) {
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) {
     return NextResponse.json(
-      { error: "This deployment cannot see OPENAI_API_KEY yet. Confirm the variable name in Vercel and redeploy Production." },
+      { error: "Doll generation is ready, but the image API key has not been connected yet." },
       { status: 503 },
     );
   }
@@ -80,7 +80,7 @@ Identity and body:
 Pose and styling:
 - Neutral standing pose facing forward, legs slightly separated, arms relaxed slightly away from the torso so garments can be layered later.
 - Dress the person in a plain, opaque white fitted sleeveless top and plain, opaque white fitted mid-thigh shorts. Keep the outfit practical and non-revealing, like a neutral garment-fitting base layer. No lingerie, swimwear, lace, sheer fabric, glamour pose, cleavage emphasis, or sexual presentation.
-- Render as a lightly stylized, hand-illustrated fashion paper doll. Preserve recognizable identity and accurate natural proportions, while simplifying fine facial and fabric details with clean ink-like contours, soft colored-pencil shading, and gentle paper texture. It should feel about 20% cartoon-like and 80% realistic—not a photograph or photo cutout, and not an exaggerated cartoon.
+- Render as a clean, softly cartoon-stylized fashion paper doll. Preserve the person's recognizable identity and the accurate natural proportions guided by the measurements. Simplify the face, hair, body, and clothing into confident whole color shapes with clean rounded contours, smooth flat-to-soft tonal shading, and only a very subtle paper finish. Avoid pencil strokes, sketch marks, grainy shading, photoreal skin texture, and photo-cutout edges. It should feel about 45% cartoon-like and 55% realistic: charming and clearly illustrated, but never exaggerated or chibi.
 
 Composition:
 - Plain warm-white background with no shadows, furniture, text, props, borders, or extra people.
