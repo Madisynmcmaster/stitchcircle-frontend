@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { createClient } from "../../lib/supabase/server";
+import { blueRingDataUrl } from "./blue-ring";
 
 export default async function CreatePage() {
   const supabase = await createClient();
@@ -22,7 +23,15 @@ export default async function CreatePage() {
       className="destination-page destination-page--create"
       aria-label="Create"
     >
-      <p className="destination-page__greeting">Howdy, {username}</p>
+      <div className="create-ring">
+        <img
+          className="create-ring__image"
+          src={blueRingDataUrl}
+          alt=""
+          aria-hidden="true"
+        />
+        <p className="destination-page__greeting">Howdy, {username}</p>
+      </div>
     </main>
   );
 }
