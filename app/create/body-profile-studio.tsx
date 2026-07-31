@@ -293,26 +293,27 @@ export default function BodyProfileStudio({
   return (
     <main className="body-profile-page">
       <header className="body-profile-header">
-        <p>Howdy, {username}</p>
-        <h1>Make your paper doll</h1>
-        <p className="body-profile-header__note">
-          Your picture gives the doll your likeness. Your measurements give it
-          your proportions.
-        </p>
+        <div>
+          <p>Howdy, {username}</p>
+          <h1>Make your paper doll</h1>
+        </div>
+        <p className="body-profile-header__note">Picture on the left, measurements on the right—then watch your doll take your place.</p>
       </header>
 
       <form className="body-profile-layout" onSubmit={generateDoll}>
-        <section className="body-profile-panel" aria-labelledby="photo-heading">
+        <section className="body-profile-panel body-profile-panel--visual" aria-labelledby="photo-heading">
           <div className="body-profile-panel__heading">
             <span>01</span>
             <div>
-              <h2 id="photo-heading">Your full-length picture</h2>
-              <p>Wear fitted clothing and keep your head and feet in the frame.</p>
+              <h2 id="photo-heading">{doll ? "Your paper doll" : "Your full-length picture"}</h2>
+              <p>{doll ? "A lightly illustrated version of you, ready to dress." : "Wear fitted clothing and keep your head and feet in frame."}</p>
             </div>
           </div>
 
-          <div className="body-capture">
-            {photo ? (
+          <div className={`body-capture${isGenerating ? " is-generating" : ""}`}>
+            {doll ? (
+              <img className="doll-stage__result" src={doll} alt="Your generated Stitch Circle paper doll" />
+            ) : photo ? (
               <img className="body-capture__photo" src={photo} alt="Your selected full-body pose" />
             ) : (
               <video
@@ -323,8 +324,8 @@ export default function BodyProfileStudio({
                 playsInline
               />
             )}
-            {!photo && <FullBodyGuide />}
-            {!photo && !cameraOpen && (
+            {!photo && !doll && <FullBodyGuide />}
+            {!photo && !doll && !cameraOpen && (
               <p className="body-capture__empty">Stand straight, face forward, and let your arms rest naturally.</p>
             )}
             {countdown !== null && (
@@ -339,15 +340,21 @@ export default function BodyProfileStudio({
                 <span>{countdown === 1 ? "Hold still" : "Get into position"}</span>
               </div>
             )}
+            {isGenerating && (
+              <div className="doll-stage__generating" role="status" aria-live="polite">
+                <p>Stitching your likeness…</p>
+                <div className="doll-loader" aria-hidden="true"><i /><i /><i /></div>
+              </div>
+            )}
           </div>
 
           <div className="body-capture__actions">
-            {!photo && !cameraOpen && (
+            {!photo && !doll && !cameraOpen && (
               <button className="stitched-button" type="button" onClick={openCamera}>
                 Open camera
               </button>
             )}
-            {!photo && cameraOpen && (
+            {!photo && !doll && cameraOpen && (
               <>
                 <button
                   className="stitched-button"
@@ -362,13 +369,13 @@ export default function BodyProfileStudio({
                 </button>
               </>
             )}
-            {!cameraOpen && (
+            {!cameraOpen && !doll && (
               <label className="text-button body-capture__upload">
                 {photo ? "Choose another" : "Upload instead"}
                 <input type="file" accept="image/jpeg,image/png,image/webp" onChange={uploadPhoto} />
               </label>
             )}
-            {photo && (
+            {photo && !doll && (
               <button
                 className="text-button"
                 type="button"
@@ -380,14 +387,22 @@ export default function BodyProfileStudio({
                 Remove
               </button>
             )}
+            {doll && (
+              <button className="text-button" type="button" onClick={() => { setPhoto(""); setDoll(""); }}>
+                Take a new picture
+              </button>
+            )}
           </div>
           {cameraError && <p className="body-profile-error" role="alert">{cameraError}</p>}
+          {generationError && <p className="body-profile-error" role="alert">{generationError}</p>}
+        </section>
 
+        <section className="body-profile-panel body-profile-panel--measurements" aria-labelledby="measurements-heading">
           <div className="body-profile-panel__heading body-profile-panel__heading--measurements">
             <span>02</span>
             <div>
-              <h2>Measurements</h2>
-              <p>Required measurements are marked with a tiny stitch.</p>
+              <h2 id="measurements-heading">Your measurements</h2>
+              <p>Tiny stitches mark the required fields.</p>
             </div>
             <div className="unit-toggle" aria-label="Measurement units">
               {(["in", "cm"] as const).map((unit) => (
@@ -426,32 +441,6 @@ export default function BodyProfileStudio({
               </label>
             ))}
           </div>
-        </section>
-
-        <section className="body-profile-panel doll-panel" aria-labelledby="doll-heading">
-          <div className="body-profile-panel__heading">
-            <span>03</span>
-            <div>
-              <h2 id="doll-heading">Your paper doll</h2>
-              <p>A lightly illustrated 2D version of you, ready for the clothes you create.</p>
-            </div>
-          </div>
-
-          <div className={`doll-stage${isGenerating ? " is-generating" : ""}`}>
-            {doll ? (
-              <img className="doll-stage__result" src={doll} alt="Your generated Stitch Circle paper doll" />
-            ) : (
-              <div className="doll-stage__placeholder" aria-live="polite">
-                <span className="doll-stage__figure" aria-hidden="true" />
-                <p>{isGenerating ? "Stitching your likeness…" : "Your doll will appear here"}</p>
-                {isGenerating && (
-                  <div className="doll-loader" aria-hidden="true">
-                    <i /><i /><i />
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
 
           <label className="body-consent">
             <input
@@ -472,7 +461,6 @@ export default function BodyProfileStudio({
           <p className="doll-panel__privacy">
             Your original photo is sent only for this generation and is not displayed publicly.
           </p>
-          {generationError && <p className="body-profile-error" role="alert">{generationError}</p>}
         </section>
       </form>
     </main>
