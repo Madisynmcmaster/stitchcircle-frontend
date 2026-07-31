@@ -44,8 +44,6 @@ function EmbroideredUsername({ username }: { username: string }) {
         const atlas = letterIndex >= 0 && letterIndex < 26 ? "lower" : digitIndex >= 0 ? "digits" : symbolIndex >= 0 ? "symbols" : "";
         const glyphIndex = atlas === "lower" ? letterIndex : atlas === "digits" ? digitIndex : symbolIndex;
         const columns = atlas === "lower" ? 7 : atlas === "digits" ? 5 : 6;
-        const xStep = atlas === "lower" ? 50 : 43;
-        const yStep = atlas === "lower" ? 68 : 53;
 
         if (!atlas) return null;
 
@@ -54,7 +52,7 @@ function EmbroideredUsername({ username }: { username: string }) {
             className={`embroidered-glyph embroidered-glyph--${atlas}`}
             key={`${character}-${characterIndex}`}
             style={{
-              backgroundPosition: `${(glyphIndex % columns) * -xStep}px ${Math.floor(glyphIndex / columns) * -yStep}px`,
+              backgroundPosition: `${(glyphIndex % columns) * -43}px ${Math.floor(glyphIndex / columns) * -53}px`,
             }}
           />
         );
