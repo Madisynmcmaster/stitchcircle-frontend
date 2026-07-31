@@ -1034,3 +1034,43 @@ body {
     animation: none;
   }
 }
+
+
+/* Camera self-timer */
+.body-capture__countdown {
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  background: rgba(247, 244, 237, 0.28);
+  color: white;
+  font-family: Georgia, "Times New Roman", serif;
+  text-align: center;
+  text-shadow:
+    0 2px 18px rgba(6, 34, 72, 0.95),
+    0 0 3px rgba(6, 34, 72, 0.9);
+  pointer-events: none;
+  animation: countdown-wake 1s ease-out both;
+}
+
+.body-capture__countdown strong {
+  font-size: clamp(92px, 18vw, 180px);
+  font-weight: 400;
+  line-height: 0.85;
+}
+
+.body-capture__countdown span {
+  margin-top: 20px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(14px, 2vw, 20px);
+  letter-spacing: 0.04em;
+}
+
+@keyframes countdown-wake {
+  0% { opacity: 0; transform: scale(0.82); }
+  18% { opacity: 1; transform: scale(1); }
+  78% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0.72; transform: scale(1.05); }
+}
