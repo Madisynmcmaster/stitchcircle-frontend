@@ -79,7 +79,7 @@ Identity and body:
 
 Pose and styling:
 - Neutral standing pose facing forward, legs slightly separated, arms relaxed slightly away from the torso so garments can be layered later.
-- Dress the person in an opaque, minimal white bralette and opaque high-waisted white briefs with full coverage. No lace, sheer fabric, glamour pose, cleavage emphasis, or sexual presentation.
+- Dress the person in a plain, opaque white fitted sleeveless top and plain, opaque white fitted mid-thigh shorts. Keep the outfit practical and non-revealing, like a neutral garment-fitting base layer. No lingerie, swimwear, lace, sheer fabric, glamour pose, cleavage emphasis, or sexual presentation.
 - Render as a realistic handmade fashion paper doll: accurate likeness and anatomy with subtly softened 2D edges and gentle paper texture, not a cartoon and not a photograph cutout.
 
 Composition:
@@ -112,8 +112,16 @@ Composition:
 
   if (!imageResponse.ok || !result.data?.[0]?.b64_json) {
     console.error("Doll generation failed", imageResponse.status, result.error?.message);
+    const wasSafetyRejection =
+      imageResponse.status === 400 &&
+      /safety|sexual|moderation/i.test(result.error?.message ?? "");
+
     return NextResponse.json(
-      { error: "The doll could not be generated this time. Please try a different photo." },
+      {
+        error: wasSafetyRejection
+          ? "The image safety system could not process this photo. Please try a different fully clothed, front-facing photo."
+          : "The doll could not be generated this time. Please try a different photo.",
+      },
       { status: imageResponse.status >= 500 ? 502 : 400 },
     );
   }
