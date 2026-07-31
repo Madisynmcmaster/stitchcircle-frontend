@@ -31,7 +31,7 @@ export async function POST(request: Request) {
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) {
     return NextResponse.json(
-      { error: "Doll generation is ready, but the image API key has not been connected yet." },
+      { error: "This deployment cannot see OPENAI_API_KEY yet. Confirm the variable name in Vercel and redeploy Production." },
       { status: 503 },
     );
   }
