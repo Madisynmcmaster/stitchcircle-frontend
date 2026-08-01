@@ -363,7 +363,7 @@ export default function BodyProfileStudio({
           align-items: flex-start;
           height: 70px;
           overflow: hidden;
-          transform: translateY(-10px);
+          transform: translateY(0);
         }
 
         .body-profile-page .exact-username__letter {
